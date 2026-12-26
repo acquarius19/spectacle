@@ -561,12 +561,12 @@ void ImagePlatformXcb::grabApplicationWindow(xcb_window_t window, bool includePo
     Q_EMIT newScreenshotTaken(image);
 }
 
-void ImagePlatformXcb::grabActiveWindow(bool includePointer, bool includeDecorations, bool includeShadow)
+void ImagePlatformXcb::grabActiveWindow(bool includePointer, bool includeDecorations, [[maybe_unused]] bool includeShadow)
 {
     grabApplicationWindow(KX11Extras::activeWindow(), includePointer, includeDecorations);
 }
 
-void ImagePlatformXcb::grabWindowUnderCursor(bool includePointer, bool includeDecorations, bool includeShadow)
+void ImagePlatformXcb::grabWindowUnderCursor(bool includePointer, bool includeDecorations, [[maybe_unused]] bool includeShadow)
 {
     grabApplicationWindow(getWindowUnderCursor(), includePointer, includeDecorations);
 }

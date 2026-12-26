@@ -77,11 +77,13 @@ if(WITH_X11)
     target_link_libraries(spectacle PRIVATE Qt6::GuiPrivate) # Gui/private/qtx11extras_p.h
 endif()
 
-qt6_generate_wayland_protocol_client_sources(spectacle
-    PRIVATE_CODE
-    FILES
-        ${PLASMA_WAYLAND_PROTOCOLS_DIR}/zkde-screencast-unstable-v1.xml
-)
+if(HAVE_QT6_WAYLANDCLIENT)
+    qt6_generate_wayland_protocol_client_sources(spectacle
+        PRIVATE_CODE
+        FILES
+            ${PLASMA_WAYLAND_PROTOCOLS_DIR}/zkde-screencast-unstable-v1.xml
+    )
+endif()
 
 if(PURPOSE_FOUND)
     target_link_libraries(spectacle PRIVATE KF6::PurposeWidgets)
@@ -105,7 +107,7 @@ target_link_libraries(spectacle PRIVATE
     Qt::QuickControls2
     Qt::QuickTemplates2
     Qt::GuiPrivate
-    Qt::WaylandClient
+    $<$<BOOL:${HAVE_QT6_WAYLANDCLIENT}>:$<$<AND:$<BOOL:${WITH_WAYLAND}>,$<TARGET_EXISTS:Qt6::WaylandClient>>:Qt6::WaylandClient>>
     KF6::CoreAddons
     KF6::DBusAddons
     KF6::WidgetsAddons
@@ -123,8 +125,8 @@ target_link_libraries(spectacle PRIVATE
     KF6::Crash
     KF6::I18nQml
     K::KPipeWireRecord
-    Wayland::Client
-    LayerShellQt::Interface
+    $<$<AND:$<BOOL:${WITH_WAYLAND}>,$<TARGET_EXISTS:Wayland::Client>>:Wayland::Client>
+    $<$<AND:$<BOOL:${WITH_WAYLAND}>,$<TARGET_EXISTS:LayerShellQt::Interface>>:LayerShellQt::Interface>
     KQuickImageEditor
     PkgConfig::TESSERACT
 )

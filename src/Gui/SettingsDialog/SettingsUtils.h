@@ -23,7 +23,7 @@ inline QString onceTranslatedString(KConfigSkeleton *kcs, const QString &groupNa
     if (entry.isEmpty()) {
         entry = localizedDefault;
         group.writeEntry(entryName, entry);
-        config->sync();
+        config->syncNow();
     }
     return entry;
 }

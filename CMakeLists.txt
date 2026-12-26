@@ -52,10 +52,17 @@ find_package(
         DBus
         PrintSupport
         Test
-        WaylandClient
         Multimedia
 )
 find_package(Qt6GuiPrivate ${QT_MIN_VERSION} REQUIRED NO_MODULE)
+
+# --- optional Qt6 WaylandClient (patched) ---
+find_package(Qt6 ${QT_MIN_VERSION} CONFIG OPTIONAL_COMPONENTS WaylandClient)
+set(HAVE_QT6_WAYLANDCLIENT FALSE)
+if(TARGET Qt6::WaylandClient AND Wayland_FOUND AND PlasmaWaylandProtocols_FOUND)
+    set(HAVE_QT6_WAYLANDCLIENT TRUE)
+endif()
+add_compile_definitions(HAVE_QT6_WAYLANDCLIENT=$<BOOL:${HAVE_QT6_WAYLANDCLIENT}>)
 
 qt_policy(SET QTP0001 NEW)
 
@@ -81,9 +88,15 @@ if (NOT TARGET KF6::PrisonScanner )
     message(SEND_ERROR "Prison built without required PrisonScanner component")
 endif()
 
-find_package(Wayland REQUIRED COMPONENTS Client)
-find_package(PlasmaWaylandProtocols REQUIRED)
-find_package(LayerShellQt REQUIRED)
+find_package(Wayland  COMPONENTS Client)
+set(HAVE_WAYLAND ${Wayland_FOUND})
+add_compile_definitions(HAVE_WAYLAND=$<BOOL:${HAVE_WAYLAND}>)
+find_package(PlasmaWaylandProtocols OPTIONAL)
+set(HAVE_PLASMA_WAYLAND_PROTOCOLS ${PlasmaWaylandProtocols_FOUND})
+add_compile_definitions(HAVE_PLASMA_WAYLAND_PROTOCOLS=$<BOOL:${HAVE_PLASMA_WAYLAND_PROTOCOLS}>)
+find_package(LayerShellQt OPTIONAL)
+set(HAVE_LAYER_SHELL_QT ${LayerShellQt_FOUND})
+add_compile_definitions(HAVE_LAYER_SHELL_QT=$<BOOL:${HAVE_LAYER_SHELL_QT}>)
 find_package(KPipeWire)
 find_package(PkgConfig REQUIRED)
 

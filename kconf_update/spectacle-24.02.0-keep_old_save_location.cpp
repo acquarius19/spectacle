@@ -32,5 +32,5 @@ int main()
         videoSaveGroup.writeEntry("videoSaveLocation", url);
     }
 
-    return spectaclerc->sync() ? 0 : 1;
+    return spectaclerc->syncNow() ? 0 : 1;
 }

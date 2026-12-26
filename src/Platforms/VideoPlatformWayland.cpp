@@ -256,6 +256,10 @@ void VideoPlatformWayland::startRecording(const QUrl &fileUrl, RecordingMode rec
         }
 
         m_recorder->setMaxPendingFrames(availableFrames(m_frameBytes));
+#if defined(__GNUC__)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
         m_recorder->setNodeId(0);
 
         Q_ASSERT(stream);
@@ -330,6 +334,10 @@ void VideoPlatformWayland::startRecording(const QUrl &fileUrl, RecordingMode rec
         if (m_recorder->nodeId() != 0) {
             m_recorder->start();
         }
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif
+
 
         connect(m_recorder.get(), &PipeWireRecord::stateChanged, this, [this, recordingMode] {
             if (m_recorder->state() == PipeWireRecord::Idle) {

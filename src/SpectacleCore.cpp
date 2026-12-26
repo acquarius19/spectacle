@@ -40,8 +40,12 @@
 #if WITH_X11
 #include <KX11Extras>
 #endif
+#if HAVE_LAYER_SHELL_QT
 #include <LayerShellQt/Shell>
+#endif
+#if HAVE_LAYER_SHELL_QT
 #include <LayerShellQt/Window>
+#endif
 
 #include <KLocalizedQmlContext>
 #include <QApplication>
@@ -152,6 +156,7 @@ SpectacleCore::SpectacleCore(QObject *parent)
                 captureWindow->destroy();
                 captureWindow->setFlag(Qt::WindowTransparentForInput, true);
                 captureWindow->setFlag(Qt::WindowStaysOnTopHint, true);
+                #if HAVE_LAYER_SHELL_QT
                 if (auto window = LayerShellQt::Window::get(captureWindow)) {
                     using namespace LayerShellQt;
                     window->setCloseOnDismissed(true);
@@ -163,6 +168,7 @@ SpectacleCore::SpectacleCore(QObject *parent)
                     window->setKeyboardInteractivity(Window::KeyboardInteractivityNone);
                     window->setScreen(captureWindow->screenToFollow());
                 }
+                #endif
             }
             SpectacleWindow::setVisibilityForAll(QWindow::FullScreen);
             // deleteWindows();

@@ -64,5 +64,5 @@ int main()
         videoSaveGroup.writeEntry("videoFilenameTemplate", changedFormat(value));
     }
 
-    return spectaclerc->sync() ? 0 : 1;
+    return spectaclerc->syncNow() ? 0 : 1;
 }

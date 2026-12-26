@@ -5,6 +5,7 @@
 */
 
 #include "screencasting.h"
+#if HAVE_QT6_WAYLANDCLIENT
 #include "qwayland-zkde-screencast-unstable-v1.h"
 #include <QDebug>
 #include <QGuiApplication>
@@ -146,5 +147,69 @@ void Screencasting::destroy()
 {
     d.reset(nullptr);
 }
+#else
+
+class ScreencastingStreamPrivate
+{
+public:
+    quint32 m_nodeId = 0;
+};
+
+ScreencastingStream::ScreencastingStream(QObject *parent)
+    : QObject(parent)
+    , d(new ScreencastingStreamPrivate)
+{
+}
+
+ScreencastingStream::~ScreencastingStream() = default;
+
+quint32 ScreencastingStream::nodeId() const
+{
+    return d->m_nodeId;
+}
+
+class ScreencastingPrivate
+{
+};
+
+Screencasting::Screencasting(QObject *parent)
+    : QObject(parent)
+    , d(new ScreencastingPrivate)
+{
+}
+
+Screencasting::~Screencasting() = default;
+
+ScreencastingStream *Screencasting::createOutputStream(QScreen *, CursorMode)
+{
+    return nullptr;
+}
+
+ScreencastingStream *Screencasting::createRegionStream(const QRect &, qreal, CursorMode)
+{
+    return nullptr;
+}
+
+ScreencastingStream *Screencasting::createWindowStream(const QString &, CursorMode)
+{
+    return nullptr;
+}
+
+ScreencastingStream *Screencasting::createVirtualMonitorStream(const QString &, const QSize &, qreal, CursorMode)
+{
+    return nullptr;
+}
+
+bool Screencasting::isAvailable() const
+{
+    return false;
+}
+
+bool Screencasting::isRegionAutoScaleSupported() const
+{
+    return false;
+}
+
+#endif
 
 #include "moc_screencasting.cpp"

@@ -37,7 +37,7 @@ quint32 ScreenShotEffect::version()
         QDBusInterface interface(s_screenShot2Service, s_screenShot2ObjectPath, s_screenShot2Interface);
         bool ok;
         auto version = interface.property("Version").toUInt(&ok);
-        s_version = ok ? version : ScreenShotEffect::NullVersion;
+        s_version = ok ? version : static_cast<decltype(version)>(ScreenShotEffect::NullVersion);
     }
     return s_version;
 }

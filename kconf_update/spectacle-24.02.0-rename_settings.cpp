@@ -47,5 +47,5 @@ int main()
     auto videoSave = spectaclerc->group(QStringLiteral("VideoSave"));
     replaceEntryKeys(videoSave, {{"videoFilenameFormat", "videoFilenameTemplate"}});
 
-    return spectaclerc->sync() ? 0 : 1;
+    return spectaclerc->syncNow() ? 0 : 1;
 }

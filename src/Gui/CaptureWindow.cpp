@@ -11,7 +11,9 @@
 #include "Gui/SelectionEditor.h"
 #include "SpectacleCore.h"
 
+#if HAVE_QT6_WAYLANDCLIENT
 #include <KWaylandExtras>
+#endif
 
 #include <QApplication>
 #include <QClipboard>
@@ -42,12 +44,14 @@ CaptureWindow::CaptureWindow(Mode mode, QScreen *screen, QQmlEngine *engine, QWi
         Qt::Window, // the default window flag
         Qt::FramelessWindowHint,
         Qt::NoDropShadowWindowHint,
-        Qt::MaximizeUsingFullscreenGeometryHint // also use the areas where system UIs are
+        Qt::ExpandedClientAreaHint // also use the areas where system UIs are
     });
 
     setWindowStates(Qt::WindowFullScreen);
+#if HAVE_QT6_WAYLANDCLIENT
 
     KWaylandExtras::setXdgToplevelTag(this, QStringLiteral("region-editor"));
+#endif
 
     this->setColor(Qt::transparent);
 
@@ -123,6 +127,7 @@ qreal CaptureWindow::maxDevicePixelRatio()
 
 void CaptureWindow::setMode(CaptureWindow::Mode mode)
 {
+    Q_UNUSED(mode)
     syncGeometryWithScreen();
     QVariantMap initialProperties = {// Set the parent in initialProperties to avoid having
                                      // the parent and window be null in Component.onCompleted

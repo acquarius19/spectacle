@@ -65,7 +65,11 @@ ShortcutActions::ShortcutActions()
         mActions.addAction(action->objectName(), action);
     }
     {
+        #if HAVE_QT6_WAYLANDCLIENT
         auto wayland = qGuiApp->nativeInterface<QNativeInterface::QWaylandApplication>();
+        #else
+        constexpr std::nullptr_t wayland = nullptr;
+        #endif
         auto text = wayland ? i18nc("@action global shortcut", "Capture Selected Window") : i18nc("@action global shortcut", "Capture Window Under Cursor");
         QAction *action = new QAction(text, &mActions);
         action->setObjectName(u"WindowUnderCursorScreenShot"_s);

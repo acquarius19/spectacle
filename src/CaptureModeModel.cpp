@@ -167,7 +167,11 @@ QString CaptureModeModel::captureModeLabel(CaptureMode mode)
     case CaptureMode::ActiveWindow:
         return i18nc("@action in capture mode section", "Active Window");
     case CaptureMode::WindowUnderCursor: {
+        #if HAVE_QT6_WAYLANDCLIENT
         auto wayland = qGuiApp->nativeInterface<QNativeInterface::QWaylandApplication>();
+        #else
+        constexpr std::nullptr_t wayland = nullptr;
+        #endif
         return wayland ? i18nc("@action in capture mode section", "Select Window") : i18nc("@action in capture mode section", "Window Under Cursor");
     }
     case CaptureMode::AllScreens:

@@ -29,5 +29,5 @@ int main()
         videoSaveGroup.writeEntry("videoFilenameTemplate", "Screencast_<yyyy><MM><dd>_<HH><mm><ss>");
     }
 
-    return spectaclerc->sync() ? 0 : 1;
+    return spectaclerc->syncNow() ? 0 : 1;
 }
